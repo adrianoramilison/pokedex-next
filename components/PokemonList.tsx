@@ -54,7 +54,7 @@ export default function PokemonList({ pokemons }: { pokemons: Pokemon[] }) {
         <>
             <input
                 type="search"
-                placeholder="Search a Pokémon..."
+                placeholder="Search a Pokemon..."
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 className={styles.search}
@@ -63,9 +63,12 @@ export default function PokemonList({ pokemons }: { pokemons: Pokemon[] }) {
             {loading && <p>Loading details for {selected?.name}...</p>}
             {error && <p>{error}</p>}
             {details && (
-                <p>
-                    {details.name}: {details.height / 10} m, {details.weight / 10} kg
-                </p>
+                <div>
+                    <p>
+                        {details.name.charAt(0).toUpperCase() + details.name.slice(1)}: {details.height / 10} m, {details.weight / 10} kg
+                    </p>
+                    <p>Type: {details.types.map((t) => t.type.name).join(", ")}</p>
+                </div>
             )}
 
             {filtered.length === 0 && <p>No Pokémon found.</p>}
